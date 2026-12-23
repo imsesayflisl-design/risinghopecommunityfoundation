@@ -125,7 +125,7 @@ export function KineticNavbar() {
 
         <button
           type="button"
-          className="nav-close-btn"
+          className="nav-close-btn lg:hidden"
           onClick={() => setIsMenuOpen((open) => !open)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}

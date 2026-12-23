@@ -294,6 +294,12 @@ body {
   text-decoration: none;
 }
 
+@media (min-width: 1024px) {
+  .nav-close-btn {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .kinetic-header {
     height: 72px;
