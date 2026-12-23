@@ -77,6 +77,11 @@ body {
   z-index: 50;
 }
 
+.scroll-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
 .card-soft {
   box-shadow: 0 20px 25px -5px rgb(20 34 74 / 0.06), 0 8px 10px -6px rgb(20 34 74 / 0.04);
 }
