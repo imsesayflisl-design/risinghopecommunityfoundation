@@ -24,7 +24,7 @@ export const NAV = [
   { name: "Campaigns", href: "/campaigns" },
   { name: "About", href: "/about" },
   { name: "Blog", href: "/blog" },
-  { name: "Contact", href: "/#contact" },
+  { name: "Contact", href: "/contact" },
 ] as const;
 
 export const HERO = {
@@ -84,8 +84,8 @@ export const CAMPAIGNS = [
     title: "Mobility Support",
     image: "/images/campaign-mobility.webp",
     alt: "Mobility support equipment for people with disabilities",
-    raised: "[AMOUNT RAISED]",
-    target: "[TARGET]",
+    raised: "$0",
+    target: "$5,000",
     body: "Wheelchairs, crutches and transport support for people with disabilities.",
   },
   {
@@ -93,8 +93,8 @@ export const CAMPAIGNS = [
     title: "Skills Training",
     image: "/images/campaign-skills.webp",
     alt: "Skills training session for community members",
-    raised: "[AMOUNT RAISED]",
-    target: "[TARGET]",
+    raised: "$0",
+    target: "$10,000",
     body: "Vocational training so parents can earn a steady income for their families.",
   },
 ] as const;
@@ -104,9 +104,7 @@ export const VOLUNTEER = {
   description:
     "Join our us supporting vulnerable families across Sierra Leone.",
   counters: [
-    { label: "Volu", value: "ZALA Petrol Station" },
-    { label: "Families supported", value: "[NUMBER]" },
-    { label: "Active campaigns", value: "[NUMBER]" },
+    { label: "Supporting Partner", value: "ZALA Petrol Station" },
   ],
 } as const;
 
