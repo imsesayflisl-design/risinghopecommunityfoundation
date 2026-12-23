@@ -15,11 +15,11 @@ export default function SectionTitle({
           : "mb-10 lg:mb-16"
       }
     >
-      <h2 className="font-heading text-[3rem] lg:text-[4.5rem] leading-[1.05] text-brand-navy tracking-tight">
+      <h2 className="break-words font-heading text-[2.5rem] leading-[1.05] text-brand-navy tracking-tight sm:text-[3rem] lg:text-[4.5rem]">
         {title}
       </h2>
       {description && (
-        <p className="mt-6 text-lg text-brand-navy/80 leading-relaxed">
+        <p className="mt-6 text-base text-brand-navy/80 leading-relaxed sm:text-lg">
           {description}
         </p>
       )}

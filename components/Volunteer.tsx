@@ -30,19 +30,19 @@ function Pin({ pin }: { pin: (typeof africaPins)[number] }) {
 
 export default function Volunteer() {
   return (
-    <section id="volunteer" className="px-6 py-20 lg:py-32">
+    <section id="volunteer" className="overflow-hidden px-6 py-20 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <SectionTitle title={VOLUNTEER.title} description={VOLUNTEER.description} />
-        <div className="grid grid-cols-3 gap-4 lg:gap-8 text-center mb-16 lg:mb-24">
+        <div className="grid grid-cols-1 gap-4 text-center sm:grid-cols-3 lg:gap-8 mb-16 lg:mb-24">
           {VOLUNTEER.counters.map((counter) => (
             <div
               key={counter.label}
-              className="p-4 lg:p-6 rounded-xl bg-white border border-white/60 shadow-sm"
+              className="min-w-0 p-5 sm:p-4 lg:p-6 rounded-xl bg-white border border-white/60 shadow-sm"
             >
-              <p className="font-heading text-[2.5rem] lg:text-[4rem] text-brand-navy">
+              <p className="break-words font-heading text-2xl sm:text-[2.1rem] lg:text-[4rem] leading-tight text-brand-navy">
                 {counter.value}
               </p>
-              <p className="text-sm text-brand-navy/70">{counter.label}</p>
+              <p className="mt-2 break-words text-sm leading-snug text-brand-navy/70">{counter.label}</p>
             </div>
           ))}
         </div>

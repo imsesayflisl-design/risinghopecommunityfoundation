@@ -53,6 +53,7 @@ html {
 }
 
 body {
+  overflow-x: hidden;
   background-color: #FBFAF8;
   color: #14224A;
   font-family: var(--font-body);

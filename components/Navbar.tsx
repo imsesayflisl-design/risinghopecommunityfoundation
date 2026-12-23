@@ -1,41 +1,60 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import Button from "@/components/Button";
 import { BRAND, NAV } from "@/lib/content";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleMenu = () => setOpen((o) => !o);
   const closeMenu = () => setOpen(false);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu();
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [open]);
+
   return (
     <nav className="sticky top-0 z-40 bg-white/80 backdrop-blur-sm border-b border-white/80">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 lg:h-24">
+        <div className="flex h-20 items-center justify-between lg:h-20">
           <Link
-            href="#"
+            href="/"
             className="flex items-center gap-2.5"
             aria-label="Rising Hope Community Foundation home"
           >
-            <div className="w-9 h-9 rounded-full bg-brand-orange flex items-center justify-center text-[11px] font-bold text-white tracking-tighter">
-              RH
-            </div>
-            <span className="font-heading font-bold text-brand-navy text-lg tracking-tight">
-              Rising Hope Community Foundation
-            </span>
+            <Image
+              src="/images/Horizontal logo@1x-Photoroom.png"
+              alt="Rising Hope Community Foundation"
+              width={260}
+              height={72}
+              className="h-11 w-auto max-w-[190px] object-contain sm:h-14 sm:max-w-[260px]"
+              priority
+            />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-7 text-sm font-semibold">
+          <div className="hidden lg:flex items-center gap-7 text-[13px] font-semibold">
             {NAV.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 className="text-brand-navy/90 hover:text-brand-orange transition-colors"
-                aria-current={item.name === "Home" ? "page" : undefined}
+                aria-current={pathname === item.href ? "page" : undefined}
               >
                 {item.name}
               </Link>
@@ -50,13 +69,17 @@ export default function Navbar() {
             >
               {BRAND.contact.phone}
             </a>
-            <Button variant="orange" href="#donate" size="md">
-              Donate Now
-            </Button>
+            <div className="hidden md:block">
+              <Button variant="orange" href="#donate" size="md">
+                Donate Now
+              </Button>
+            </div>
             <button
               type="button"
               className="lg:hidden p-2.5 text-brand-navy"
               aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
               onClick={toggleMenu}
             >
               <svg
@@ -78,8 +101,18 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`fixed inset-0 z-50 bg-brand-navy/97 backdrop-blur-md transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"} ${open ? "" : "pointer-events-none"}`}
+        id="mobile-navigation"
+        className={`fixed inset-0 z-50 bg-brand-navy/97 backdrop-blur-md transition-opacity duration-300 lg:hidden ${open ? "opacity-100" : "opacity-0"} ${open ? "" : "pointer-events-none"}`}
       >
+        <div className="absolute left-6 top-5 flex items-center">
+          <Image
+            src="/images/logo-icon.png"
+            alt="Rising Hope Community Foundation"
+            width={52}
+            height={52}
+            className="h-12 w-12 object-contain"
+          />
+        </div>
         <div className="absolute right-6 top-6">
           <button
             type="button"
@@ -101,26 +134,26 @@ export default function Navbar() {
             </svg>
           </button>
         </div>
-        <div className="flex flex-col gap-6 py-24 px-6 md:px-12 text-center lg:text-left">
+        <div className="mx-auto flex h-full max-w-md flex-col gap-5 px-6 pb-8 pt-24 text-center">
           {NAV.map((item) => (
             <Link
               key={item.name}
               href={item.href}
               className="font-heading text-xl text-white hover:text-brand-orange transition-colors"
               onClick={closeMenu}
-              aria-current={item.name === "Home" ? "page" : undefined}
+              aria-current={pathname === item.href ? "page" : undefined}
             >
               {item.name}
             </Link>
           ))}
           <a
             href={`tel:${BRAND.contact.phone}`}
-            className="font-heading text-xl text-brand-orange"
+            className="mt-3 font-heading text-xl text-brand-orange"
             onClick={closeMenu}
           >
             {BRAND.contact.phone}
           </a>
-          <Button variant="orange" className="mt-4 w-full lg:w-auto" onClick={closeMenu}>
+          <Button variant="orange" href="#donate" className="mt-2 w-full" onClick={closeMenu}>
             Donate Now
           </Button>
         </div>

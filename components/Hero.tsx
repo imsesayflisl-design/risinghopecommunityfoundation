@@ -1,84 +1,67 @@
 import Image from "next/image";
-import { africaCountries } from "@/lib/maps";
 import Button from "@/components/Button";
 import { BRAND, HERO } from "@/lib/content";
 
-const DOTS = [
-  {
-    className: "absolute rounded-full bg-dot-green w-2 h-2 animate-float",
-    style: { left: "12%", top: "18%", animationDelay: "0s" },
-  },
-  {
-    className: "absolute rounded-full bg-dot-blue w-3 h-3 animate-float",
-    style: { left: "78%", top: "32%", animationDelay: "2s" },
-  },
-  {
-    className: "absolute rounded-full bg-dot-red w-2 h-2 animate-float",
-    style: { left: "62%", top: "68%", animationDelay: "4s" },
-  },
-  {
-    className: "absolute rounded-full bg-dot-green w-2.5 h-2.5 animate-float",
-    style: { left: "22%", top: "76%", animationDelay: "1s" },
-  },
-  {
-    className: "absolute rounded-full bg-dot-red w-1.5 h-1.5 animate-float",
-    style: { left: "88%", top: "12%", animationDelay: "3s" },
-  },
-  {
-    className: "absolute rounded-full bg-dot-blue w-2 h-2 animate-float",
-    style: { left: "42%", top: "84%", animationDelay: "5s" },
-  },
-] as const;
-
 export default function Hero() {
   return (
-    <section id="hero" className="relative px-6 pt-20 pb-32 lg:pt-32 lg:pb-40" aria-labelledby="hero-heading">
-      <div className="absolute inset-0 bg-[url('/images/dotted-world.webp')] bg-[length:320px] opacity-20 pointer-events-none" />
-      <div className="mx-auto max-w-7xl relative">
-        <div className="grid lg:grid-cols-2 lg:gap-12 items-center">
-          <div className="order-2 lg:order-1 relative">
-            <div className="relative w-full aspect-[620/695] lg:max-w-[560px] rounded-[3rem_2rem_2rem_3rem] overflow-hidden shadow-2xl bg-brand-bg mx-auto">
-              <svg width="0" height="0" aria-hidden="true">
-                <mask
-                  id="africa-mask"
-                  maskUnits="userSpaceOnUse"
-              
-                >
-                  
-                </mask>
-              </svg>
-              <Image
-                fill
-            
-                src="/images/hero-africa.webp"
-                alt="A community in Sierra Leone supported by Rising Hope Community Foundation"
-               
-                priority
-              />
-              {DOTS.map((dot, index) => (
-                <div
-                  key={index}
-                  className={dot.className}
-                  style={dot.style}
-                  aria-hidden="true"
-                />
-              ))}
-            </div>
-          </div>
-          <div className="order-1 lg:order-2">
-            <p className="font-semibold text-brand-orange uppercase tracking-wider text-sm mb-6">
-              {BRAND.motto}
-            </p>
-            <h1 id="hero-heading" className="font-heading text-[3.5rem] lg:text-[5.25rem] leading-[1.05] text-brand-navy mb-6">
-              {HERO.headline}
-            </h1>
-            <p className="text-lg lg:text-xl leading-relaxed text-brand-navy/90 mb-10 max-w-xl">
-              {HERO.body}
-            </p>
+    <section
+      id="hero"
+      className="relative isolate overflow-hidden px-6 pt-12 pb-16 lg:px-8 lg:pt-16 lg:pb-20"
+      aria-labelledby="hero-heading"
+    >
+      <div
+        className="absolute inset-y-0 right-0 -z-10 w-[58%] opacity-25 bg-[url('/images/dotted-africa.webp')] bg-contain bg-center bg-no-repeat"
+        aria-hidden="true"
+      />
+
+      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:min-h-[560px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-8">
+        <div className="relative z-10 max-w-xl lg:pb-4">
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-brand-orange">
+            {BRAND.motto}
+          </p>
+          <h1
+            id="hero-heading"
+            className="mb-6 max-w-[620px] break-words font-heading text-[2.65rem] leading-[1.02] text-brand-navy sm:text-[4.25rem] lg:text-[5.35rem]"
+          >
+            {HERO.headline}
+          </h1>
+          <p className="mb-8 max-w-[570px] text-base leading-7 text-brand-navy/75 sm:text-lg">
+            {HERO.body}
+          </p>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             <Button variant="navy" href="#donate" size="lg">
               {HERO.button}
             </Button>
+            <a
+              href="#about"
+              className="text-sm font-semibold text-brand-navy underline decoration-brand-orange decoration-2 underline-offset-8"
+            >
+              Discover more
+            </a>
           </div>
+        </div>
+
+        <div className="relative mx-auto h-[420px] w-full max-w-[610px] sm:h-[500px] lg:h-[560px]">
+          <div className="absolute inset-x-[8%] bottom-0 top-[3%] overflow-hidden">
+            <Image
+              fill
+              src="/images/hero-africa.webp"
+              alt="Children supported by Rising Hope Community Foundation"
+              sizes="(max-width: 1024px) 100vw, 52vw"
+              className="object-contain object-bottom"
+              priority
+            />
+          </div>
+
+          <div className="absolute right-0 top-[68%] flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-brand-navy shadow-[0_14px_35px_rgba(20,34,74,0.14)] sm:h-32 sm:w-32">
+            <span className="font-heading text-4xl leading-none">105</span>
+            <span className="mt-2 max-w-20 text-center text-[10px] font-semibold uppercase leading-tight tracking-[0.12em] text-brand-navy/70">
+              lives supported
+            </span>
+          </div>
+
+          <div className="absolute bottom-[8%] left-[2%] h-3 w-20 -rotate-6 bg-brand-orange/90" aria-hidden="true" />
+          <div className="absolute right-[5%] top-[12%] h-3 w-16 rotate-6 bg-[#76a93d]" aria-hidden="true" />
         </div>
       </div>
     </section>

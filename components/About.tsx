@@ -5,7 +5,7 @@ import { ABOUT } from "@/lib/content";
 
 export default function About() {
   return (
-    <section id="about" className="px-6 py-20 lg:py-32">
+    <section id="about" className="overflow-hidden px-6 py-20 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="grid lg:grid-cols-2 lg:gap-16 items-start">
           <div className="order-2 lg:order-1 relative">

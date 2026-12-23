@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { BRAND, FOOTER, NAV } from "@/lib/content";
@@ -23,13 +24,14 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-12 lg:gap-20 mb-20">
           <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-2.5 mb-6">
-              <div className="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center text-[10px] font-bold text-white tracking-tighter">
-                RH
-              </div>
-              <span className="font-heading font-bold text-white text-lg tracking-tight">
-                Rising Hope Community Foundation
-              </span>
+            <div className="mb-6">
+              <Image
+                src="/images/logo-icon.png"
+                alt="Rising Hope Community Foundation"
+                width={72}
+                height={72}
+                className="h-16 w-16 object-contain"
+              />
             </div>
             <p className="text-white/70 text-sm leading-relaxed max-w-xs">
               {FOOTER.description}

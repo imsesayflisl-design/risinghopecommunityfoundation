@@ -4,6 +4,7 @@ import MakeADifference from "@/components/MakeADifference";
 import About from "@/components/About";
 import FeaturedCampaigns from "@/components/FeaturedCampaigns";
 import Volunteer from "@/components/Volunteer";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <About />
       <FeaturedCampaigns />
       <Volunteer />
+      <Contact />
       <Footer />
     </main>
   );

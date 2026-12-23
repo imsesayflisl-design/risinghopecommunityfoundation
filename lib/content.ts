@@ -1,5 +1,3 @@
-import { link } from "fs";
-
 export const BRAND = {
   name: "Rising Hope Community Foundation",
   motto: "Help the Needy",
@@ -22,15 +20,15 @@ export const BRAND = {
 } as const;
 
 export const NAV = [
-  { name: "Home", href: "#" },
-  { name: "Campaigns", href: "#campaigns" },
-  { name: "About", href: "#about" },
-  { name: "Blog", href: "#blog" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/" },
+  { name: "Campaigns", href: "/campaigns" },
+  { name: "About", href: "/about" },
+  { name: "Blog", href: "/blog" },
+  { name: "Contact", href: "/#contact" },
 ] as const;
 
 export const HERO = {
-  headline: "Hope rises when we help each other",
+  headline: "Hope rises for every child",
   body:
     "Rising Hope Community Foundation works alongside vulnerable families in Sierra Leone. Through relief, care, and empowerment, we help families meet today's needs and build tomorrow's strength with dignity.",
   button: "Donate Now",
